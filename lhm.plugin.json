@@ -1,0 +1,85 @@
+{
+  "author": "West Kite",
+  "authorUrl": "https://westkite.com",
+  "cloudEndpoint": "https://app.westkite.com/mcp",
+  "description": "Real estate and geospatial data for the physical world: 141M US parcels, 29M+ building permits, 50M businesses and 13,000+ sources, with buildings, sales, loans, zoning, permits, owners, infrastructure, hazards and demographics. Every fact cites its source. Remote server with OAuth sign-in; free to start.",
+  "homepage": "https://westkite.com/mcp",
+  "icon": "https://app.westkite.com/icon-512.png",
+  "identifier": "west-kite-org-west-kite-mcp",
+  "name": "West Kite",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "real-estate",
+    "geospatial",
+    "property-data",
+    "parcels",
+    "permits",
+    "zoning",
+    "site-selection",
+    "gis"
+  ],
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search West Kite",
+      "description": "Turn words into West Kite property IDs: an address, APN, place, building or owner name, e.g. \"550 Madison Ave, New York\" or \"Prologis\". Returns options as the app's search box shows them, up to ten ranked options, each with why it matched (match, reason), a confidence from 0 to 1 and its city and state; act on the first alone only at confidence 0.9 or more, otherwise show the choices. Suffix variants and misspelled streets are found (\"1 Markt St, San Francisco\"). A name with no house number lists that owner's properties first; with no exact match, the closest records come back with exact: false and corrected_query. in (a place) or lat and lng narrow ambiguous text. Pass IDs to get. To filter by type, size, sale or value, use find."
+    },
+    {
+      "name": "get",
+      "title": "Read property records by ID",
+      "description": "Read up to 4 properties by ID (from search or find), with the parts you need: overview (default), sales, assessments, zoning, permits, planning, events (violations, inspections, other records), fields (every publisher field), owner (owner of record, registry officers and agent, people research found with the person_id contacts takes), loans (debt on public record), outline (the parcel outline as GeoJSON), activity (workers, traffic, transit), insurance (area claims and losses), affordable (subsidies, when each ends), historic (designations), construction_cost (build costs), energy (benchmarking, BPS compliance, fines), tenancy (rents, occupancy, occupants), tax (bill, rates, districts; tax_price adds an estimate), crime (incidents, stations), fire_protection (sprinkler pre-design) and land (land cover since 2017). Every part cites sources; an empty part says why. image (aerial photo; one property). Also me (account, plan, balance, spend) and research (the member's owner research)."
+    },
+    {
+      "name": "find",
+      "title": "Find records",
+      "description": "List one type of record with where clauses (\"last_sale_price >= 1000000\", \"owner ~ Prologis\", \"property_type in office,retail\"), in (a place: city, county, ZIP or NYC/SF neighborhood), near (a property ID or longitude,latitude, with radius_m) or within. Types: properties, sales, permits, tax_notices, distress_filings, recorded_loans (NYC), cmbs_loans, hud_loans, multifamily_loans (HMDA), lenders, reit_properties, sba_loans, sba_lenders, warn_notices (CA), listings, facilities, establishments (bank branches, licences, operators, federal bids and awards), government_comps (SF), market (market series) and officers (an owner LLC's officers and agent: where name = \u2026). Any map or infrastructure type catalog lists (substations, dams, places by brand\u2026) lists features near a point or in a box. Comparables are sales near a property; like lists properties similar to one. count: properties, sales, permits; group_by owner: properties. describe: true lists a type's fields."
+    },
+    {
+      "name": "export",
+      "title": "Export a full result set",
+      "description": "Export every property matching a find, such as 5 years of sales in a market or 5,000 buildings, with an exact total, sources and field coverage. Returns a signed CSV link, so nothing large enters the conversation; deliver: pages returns up to 200 rows per call. Takes find's where and in (a market must be named). Limits depend on the plan; pass on any limit message."
+    },
+    {
+      "name": "lookup",
+      "title": "What is true at one place",
+      "description": "Each named type's answer at one place (a property, an APN with its county, an address, or a point). Infrastructure types (substations, power_plants, rail_lines, highways, airports, water_systems, gas_pipelines\u2026) give the nearest with its distance. Map types (broadband_fiber, flood_claims, walkability, noise, radon, utility_rates\u2026) give the features at or near the point. Screening types (flood_zones, opportunity_zones, nmtc_tracts, wetlands, contaminated_sites, wildfire\u2026) give the site screen's findings. zoning_districts gives the district and its rules. places counts businesses in the radius exactly, by category (italian_restaurant\u2026; level basic or top for broader) and by chain; category (food_and_drink\u2026) scopes both to it and gives each one's nearest place. Topics expand: power, transport, utilities, infrastructure, businesses, hazards, environmental, incentives, buildability, location. catalog lists every type. A source that did not answer is in missing: unknown, not none."
+    },
+    {
+      "name": "report",
+      "title": "Site screen or demographics report",
+      "description": "report site: a red-flag screen of one place from public sources: environmental (Superfund, brownfields, leaking tanks, hazardous waste within ASTM distances, nonattainment, noise), hazards (FEMA flood zone, risk index, wildfire, sea level, dams, drought, hail, flood claims, disasters), incentives (Opportunity Zones, NMTC, LIHTC, HUBZone, enterprise zones, energy communities, FTZs), buildability (soils, wetlands, protected land, critical habitat, karst, radon, slope, airspace, rail, pipelines, tribal land, military, moratoriums) and location (energy costs, grid carbon, cooling, water use); each topic has an answer, a tone (good, neutral, watch, bad) and its findings. A screen, not a Phase I. report demographics: population, households, income, jobs, housing and home lending for a ring around a place (radius_m, default one mile) or a named area (area: \"Travis County, TX\" or an id such as county-48453)."
+    },
+    {
+      "name": "catalog",
+      "title": "What West Kite holds",
+      "description": "What West Kite serves and where. about: types (default) lists every data type: records find lists (properties, sales, permits, loans\u2026) and the infrastructure, map and screening types lookup reads, each with its topic and source; type reads one in full. about: coverage says what a state or county holds: properties on record and the share carrying each field (owner, sale price, size\u2026); a county not listed is not covered yet. about: sources lists every publisher West Kite serves, holds or left out, with dataset, method, cadence, licence and last load; source reads one."
+    },
+    {
+      "name": "research",
+      "title": "Research an owner",
+      "description": "Start West Kite's background research into who owns a property: the people behind the LLC and the contacts they publish (POST /v1/research). It runs when called, usually for about five minutes, and may use research allowance. Use it when the member asks who is behind an owner and officers (the state registry, in a second) found nothing or they want more; read get with include owner first, since research may already exist. Then read the findings with get and include owner; contacts finds a person's email or phone."
+    },
+    {
+      "name": "contacts",
+      "title": "Find an owner's email or phone",
+      "description": "Look up the email or phone of people that owner research found (each person's person_id from get with include owner). It costs plan tokens, so it runs in two calls: first without approve_max_tokens, which returns a quote (maxTokens, any overage) and charges nothing; tell the member the cost and ask; then call again with approve_max_tokens set to the quote's maxTokens. It is refused, not charged, if the price has risen. Contacts already found are free. Lookups finish in about a minute; read them with get, include owner."
+    },
+    {
+      "name": "request",
+      "title": "Ask West Kite for data",
+      "description": "Ask West Kite to add data it does not have yet: a county, a field, a source. Use it when coverage or a missing reason says a place or field is not covered and the member wants it. note says what they need; place where. The team reads every request."
+    },
+    {
+      "name": "fetch",
+      "title": "Fetch a West Kite record",
+      "description": "Read the full record for one ID from search, with facts, owner of record, sales, assessments and sources. get reads several IDs and more parts."
+    },
+    {
+      "name": "get_profile",
+      "title": "Connected West Kite account",
+      "description": "Identify the West Kite account connected to this assistant. The ID is stable across reconnects."
+    }
+  ],
+  "version": "1.0.3"
+}
