@@ -58,6 +58,12 @@ Install the [West Kite plugin](https://github.com/west-kite-org/cursor-plugin), 
 codex mcp add west-kite --url https://app.westkite.com/mcp
 ```
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/west-kite-org/west-kite-mcp
+```
+
 ### Any other client
 
 Point it at `https://app.westkite.com/mcp`. Clients without remote support can use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):

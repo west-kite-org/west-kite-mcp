@@ -1,0 +1,10 @@
+{
+  "name": "west-kite",
+  "version": "1.0.4",
+  "description": "The data API for the physical world: land, buildings, energy, transport, risk and economic activity across the US.",
+  "mcpServers": {
+    "west-kite": {
+      "httpUrl": "https://app.westkite.com/mcp"
+    }
+  }
+}
