@@ -2,19 +2,11 @@
 
 # West Kite MCP server
 
-**Real estate and geospatial data for the physical world, in any AI assistant.**
+**The data API for the physical world.**
 
-West Kite is the largest index of public and private real estate data, through one API and one remote [Model Context Protocol](https://modelcontextprotocol.io/) server:
+West Kite is the data API for the physical world, giving people and AI agents the information they need to understand any location, property or piece of infrastructure. From land, buildings and ownership to energy, transport, environmental risks and economic activity, West Kite brings thousands of fragmented data sources together through a single API and MCP server. Across industries including real estate, construction, energy, infrastructure, finance and insurance, teams use West Kite to identify opportunities, evaluate sites, assess risks, understand markets and make better decisions about the physical world. West Kite provides nationwide US coverage, drawing on over 13,000 data sources, with every fact traceable to its original source.
 
-- **141M parcels** in all 50 states and DC
-- **29M+ building permits**
-- **50M businesses** tracked
-- **13,429 data sources**, each fact citing the one it came from
-- **24 hours** to add a new dataset, with more added every week
-
-Every property comes with its buildings, sales and mortgages, assessments and tax, zoning and planning, permits, owners and the companies behind them, and tenants. Around it: power, rail, roads and water; flood, wildfire and environmental risks; incentives, demographics and market trends; CMBS, SBA and recorded loans; distress filings; satellite land-change history and aerial imagery.
-
-Ask your agent about any place in the US: research a property, screen a site, size a market, find businesses and facilities, follow the money, or export every parcel in a county that matches your filters as a CSV with an exact count. When a county doesn't publish something, West Kite says so instead of guessing.
+Ask your agent about any place in the US: evaluate a site, research a property, size a market, find businesses and infrastructure nearby, or export every parcel in a county that matches your filters as a CSV. When a source doesn't publish something, West Kite says so instead of guessing.
 
 This repository holds the connection details and registry metadata. The server is hosted by West Kite; nothing runs locally.
 

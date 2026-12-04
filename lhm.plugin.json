@@ -2,7 +2,7 @@
   "author": "West Kite",
   "authorUrl": "https://westkite.com",
   "cloudEndpoint": "https://app.westkite.com/mcp",
-  "description": "Real estate and geospatial data for the physical world: 141M US parcels, 29M+ building permits, 50M businesses and 13,000+ sources, with buildings, sales, loans, zoning, permits, owners, infrastructure, hazards and demographics. Every fact cites its source. Remote server with OAuth sign-in; free to start.",
+  "description": "West Kite is the data API for the physical world, giving people and AI agents the information they need to understand any location, property or piece of infrastructure. From land, buildings and ownership to energy, transport, environmental risks and economic activity, West Kite brings thousands of fragmented data sources together through a single API and MCP server. Across industries including real estate, construction, energy, infrastructure, finance and insurance, teams use West Kite to identify opportunities, evaluate sites, assess risks, understand markets and make better decisions about the physical world. West Kite provides nationwide US coverage, drawing on over 13,000 data sources, with every fact traceable to its original source.",
   "homepage": "https://westkite.com/mcp",
   "icon": "https://app.westkite.com/icon-512.png",
   "identifier": "west-kite-org-west-kite-mcp",
@@ -81,5 +81,5 @@
       "description": "Identify the West Kite account connected to this assistant. The ID is stable across reconnects."
     }
   ],
-  "version": "1.0.3"
+  "version": "1.0.4"
 }

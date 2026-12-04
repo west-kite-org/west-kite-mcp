@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.westkite/mcp",
-  "title": "West Kite: real estate and geospatial data for the physical world",
-  "description": "Data for the physical world: 141M US parcels, 29M+ permits, 50M businesses, 13,000+ sources.",
-  "version": "1.0.3",
+  "title": "West Kite: the data API for the physical world",
+  "description": "The data API for the physical world: land, buildings, energy, transport, risk and economic activity.",
+  "version": "1.0.4",
   "websiteUrl": "https://westkite.com/mcp",
   "icons": [
     { "src": "https://app.westkite.com/mark.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
