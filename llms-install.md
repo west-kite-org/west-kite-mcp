@@ -8,7 +8,7 @@ West Kite is a hosted, remote MCP server. There is nothing to clone, build or ru
 
 ## Cline
 
-Add this to `cline_mcp_settings.json`:
+Add this to `~/.cline/data/settings/cline_mcp_settings.json`:
 
 ```json
 {
@@ -20,6 +20,8 @@ Add this to `cline_mcp_settings.json`:
   }
 }
 ```
+
+Cline doesn't open the sign-in page by itself. The user has to select Authenticate under `west-kite` in Cline's MCP servers list or, in the CLI, run `cline mcp` and choose Authorize OAuth.
 
 If the client can't complete OAuth for remote servers, use `mcp-remote` instead:
 

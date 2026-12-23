@@ -18,23 +18,30 @@ This repository holds the connection details and registry metadata. The server i
 
 Sign-in is OAuth 2.1 with dynamic client registration and client metadata documents. There is no API key to paste. It's free to start, with no card.
 
+When West Kite opens in your browser, sign in or create an account, then select Allow.
+
 ### Claude (claude.ai, Desktop)
 
-Settings → Connectors → Add custom connector → paste `https://app.westkite.com/mcp`.
+[Add West Kite to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=West%20Kite&connectorUrl=https%3A%2F%2Fapp.westkite.com%2Fmcp) → Add → Connect, then sign in. Or open [Connectors](https://claude.ai/customize/connectors) → Add → Add custom connector → paste `https://app.westkite.com/mcp`.
+
+On Team and Enterprise, an Owner [adds it for the organization](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=West%20Kite&connectorUrl=https%3A%2F%2Fapp.westkite.com%2Fmcp) first, then members connect it from [their connectors](https://claude.ai/customize/connectors/yours).
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http west-kite https://app.westkite.com/mcp
+claude mcp add --transport http --scope user west-kite https://app.westkite.com/mcp
+claude mcp login west-kite
 ```
+
+To sign in from inside a session, run `/mcp` and choose `west-kite`.
 
 ### ChatGPT
 
-Settings → Apps & Connectors → Create → paste `https://app.westkite.com/mcp`, authentication OAuth.
+On the web, [Plugins](https://chatgpt.com/plugins) → + → Add custom MCP server → name it West Kite, paste `https://app.westkite.com/mcp`, authentication OAuth → accept the risk warning → Create as a plugin. Install it and sign in, then type `@` in a new chat to use it. Some plans and workspaces don't allow custom servers.
 
-### Cursor
+### Cursor (now Grok Build)
 
-Install the [West Kite plugin](https://github.com/west-kite-org/cursor-plugin), or add to `~/.cursor/mcp.json`:
+Add to `~/.cursor/mcp.json` and restart the app:
 
 ```json
 {
@@ -44,12 +51,18 @@ Install the [West Kite plugin](https://github.com/west-kite-org/cursor-plugin), 
 }
 ```
 
+Then open Customize → MCPs and sign in to `west-kite`. The [West Kite plugin](https://github.com/west-kite-org/cursor-plugin) isn't in the marketplace yet.
+
 ### VS Code
+
+Run `MCP: Add Server` from the Command Palette → HTTP → paste `https://app.westkite.com/mcp` → name it `west-kite` → Global → Copilot Global. Select Authenticate when asked to sign in.
+
+Or add to `~/.copilot/mcp-config.json`, which Copilot CLI also reads:
 
 ```json
 {
-  "servers": {
-    "west-kite": { "type": "http", "url": "https://app.westkite.com/mcp" }
+  "mcpServers": {
+    "west-kite": { "type": "http", "url": "https://app.westkite.com/mcp", "tools": ["*"] }
   }
 }
 ```
@@ -60,15 +73,19 @@ Install the [West Kite plugin](https://github.com/west-kite-org/cursor-plugin), 
 codex mcp add west-kite --url https://app.westkite.com/mcp
 ```
 
+This opens your browser to sign in. If it doesn't, run `codex mcp login west-kite`.
+
 ### Gemini CLI
 
 ```bash
 gemini extensions install https://github.com/west-kite-org/west-kite-mcp
 ```
 
+Then run `/mcp auth west-kite` in Gemini CLI to sign in. Gemini CLI itself [no longer accepts personal Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals).
+
 ### Any other client
 
-Point it at `https://app.westkite.com/mcp`. Clients without remote support can use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+Point it at `https://app.westkite.com/mcp`. The [connection guide](https://westkite.com/docs/connect) covers more clients. Clients without remote support can use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
 
 ```json
 {
@@ -94,7 +111,7 @@ A fixed set of 12 tools with the same coverage as the REST API. New data arrives
 | `research` | Start research on the people behind an owner |
 | `contacts` | Contact details found by research |
 | `request` | Ask for a dataset West Kite doesn't have yet |
-| `fetch` | Read a record by URL |
+| `fetch` | Read the full record for one ID from `search` |
 | `get_profile` | The signed-in member's profile and plan |
 
 The hosted server is the source of truth for tool names and schemas.
@@ -102,10 +119,10 @@ The hosted server is the source of truth for tool names and schemas.
 ## Example prompts
 
 - "Every industrial parcel over 10 acres within 2 miles of a 230 kV substation in Maricopa County, as a CSV."
-- "Screen this site for flood, wildfire, contamination and incentives: 2100 E Riverview Dr, Phoenix."
+- "Screen this site for flood, wildfire, contamination and incentives: 1850 E Riverview Dr, Phoenix."
 - "Building permits over $1M filed in Austin this year, grouped by contractor."
 - "Comparable sales near this property in the last 24 months."
-- "Who are the largest owners of multifamily in Fulton County?"
+- "Who are the largest owners of multifamily in Fulton County, Georgia?"
 
 ## Links
 
